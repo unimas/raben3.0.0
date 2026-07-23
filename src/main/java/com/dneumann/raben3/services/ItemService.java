@@ -21,6 +21,7 @@ public class ItemService {
         this.db3Repository = db3Repository;
     }
 
+    @Transactional
     public void processItem(String database, Item item) {
         switch (database) {
             case "db1" -> processOnDb1(item);
@@ -29,7 +30,6 @@ public class ItemService {
         }
     }
 
-    @Transactional
     private void processOnDb1(Item item) {
         if (item.getId() != null) {
             db1Repository.save(ItemMapper.itemToDb1Item(item));
